@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>Mga maot nga dagway ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-hearts" aria-hidden="true">♡　✿　♡　　♡　✧　♡</div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-heart">♡</span><span id="brandName">Mga maot nga dagway</span></a>
+      <button id="logoutBtn" class="button button-light hidden">Log out</button>
+    </header>
+
+    <section id="authView" class="auth-layout">
+      <div class="hero-copy">
+        <p class="eyebrow">A PRIVATE LITTLE CORNER</p>
+        <h1>Our memories,<br><em>all in one place.</em></h1>
+        <p class="lead">A tiny home for the photos, videos, and little moments we never want to forget.</p>
+        <div class="hero-note">made with ♡, just for us</div>
+      </div>
+      <div class="panel auth-card">
+        <div class="card-flower">✿</div>
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to open our memory box.</p>
+        <form id="loginForm">
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+          <button class="button button-primary full" type="submit">Open our memories <span>♡</span></button>
+        </form>
+        <p class="small muted center">Private access for two approved accounts only.</p>
+        <p id="authMessage" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">OUR LITTLE MEMORY BOX</p>
+          <h1>Hello, love <span>♡</span></h1>
+          <p class="muted">Every picture has a story. Every video keeps a moment alive.</p>
+        </div>
+        <div class="welcome-stamp">YOU + ME<br><b>FOREVER-ish</b> ♡</div>
+      </div>
+
+      <section class="panel upload-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">SAVE A MOMENT</p><h2>Add a memory</h2></div>
+          <span class="tiny-heart">♡</span>
+        </div>
+        <form id="uploadForm" class="upload-form">
+          <div class="upload-fields">
+            <label class="file-picker" for="mediaFile">
+              <span class="upload-icon">＋</span>
+              <span><b>Choose a photo or video</b><small id="fileHint">JPG, PNG, WEBP, MP4, MOV · max 50 MB</small></span>
+              <input id="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" required>
+            </label>
+            <div class="field-stack">
+              <label for="caption">Caption <span class="muted">(optional)</span></label>
+              <input id="caption" type="text" maxlength="120" placeholder="That day we couldn't stop laughing...">
+              <label for="memoryDate">Memory date</label>
+              <input id="memoryDate" type="date">
+            </div>
+          </div>
+          <div class="upload-bottom">
+            <p class="small muted">Please upload only memories you both agree to keep here.</p>
+            <button id="uploadBtn" class="button button-primary" type="submit">Upload memory ♡</button>
+          </div>
+        </form>
+        <div id="uploadMessage" class="message" role="status"></div>
+        <div id="progressWrap" class="progress-wrap hidden"><div id="progressBar"></div></div>
+      </section>
+
+      <section class="gallery-section">
+        <div class="gallery-heading">
+          <div><p class="eyebrow">THE GOOD, THE BAD & THE CUTE</p><h2>Our memories</h2></div>
+          <div class="filters">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="image">Photos</button>
+            <button class="filter" data-filter="video">Videos</button>
+          </div>
+        </div>
+        <div id="gallery" class="gallery"></div>
+        <div id="emptyState" class="empty-state hidden"><div>♡</div><h3>No memories yet</h3><p>Upload your first photo or video above. Your little gallery starts here.</p></div>
+        <p id="galleryMessage" class="message" role="status"></p>
+      </section>
+      <footer class="footer">A little collection of us <span>♡</span></footer>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Memory preview">
+    <button id="closeLightbox" class="close-lightbox" aria-label="Close preview">×</button>
+    <div id="lightboxContent" class="lightbox-content"></div>
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
